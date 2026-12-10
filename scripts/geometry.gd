@@ -16,27 +16,28 @@ func _init() -> void:
 	sphere = SphereMesh.new()
 	sphere.radius = 1.0
 	sphere.height = 2.0
-	sphere.radial_segments = 12
-	sphere.rings = 6
+	sphere.radial_segments = 32
+	sphere.rings = 16
 	unit_tube = CylinderMesh.new()
 	unit_tube.top_radius = 1.0
 	unit_tube.bottom_radius = 1.0
 	unit_tube.height = 1.0
-	unit_tube.radial_segments = 8
+	unit_tube.radial_segments = 16
 	unit_tube.rings = 0
 	cube = BoxMesh.new()
 	cube.size = Vector3.ONE
 
 
 # Repeated parts share a material when their shader parameters match.
-func paint(color: String, grain := 0.0, glow := 0.0) -> ShaderMaterial:
-	var key := [color, grain, glow]
+func paint(color: String, grain := 0.0, glow := 0.0, polish := 0.25) -> ShaderMaterial:
+	var key := [color, grain, glow, polish]
 	if not materials.has(key):
 		var material := ShaderMaterial.new()
 		material.shader = PAINT
 		material.set_shader_parameter("pigment", Color.html(color))
 		material.set_shader_parameter("grain", grain)
 		material.set_shader_parameter("glow", glow)
+		material.set_shader_parameter("polish", polish)
 		materials[key] = material
 	return materials[key]
 
